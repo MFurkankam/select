@@ -1,0 +1,43 @@
+<div class="select-container" [class.disabled]="config.disabled">
+  <div class="select-input" (click)="toggleDropdown()">
+    <div class="selected-items">
+      <ng-container *ngIf="selectedItems.length; else placeholderTpl">
+        <div *ngFor="let item of selectedItems" class="selected-item">
+          {{ item.label }}
+          <button 
+            *ngIf="!config.disabled" 
+            class="remove-btn" 
+            (click)="removeOption(item); $event.stopPropagation()"
+          >×</button>
+        </div>
+      </ng-container>
+    </div>
+
+    <ng-template #placeholderTpl>
+      <div class="placeholder">{{ config.placeholder }}</div>
+    </ng-template>
+  </div>
+
+  <div class="dropdown-container" *ngIf="isOpen">
+    <div class="search-container" *ngIf="config.searchable">
+      <input 
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="filterOptions()"
+        placeholder="Search..."
+        (click)="$event.stopPropagation()"
+        class="search-input"
+      >
+    </div>
+
+    <div class="options-list">
+      <div 
+        *ngFor="let option of filteredOptions"
+        class="option-item"
+        (click)="selectOption(option); $event.stopPropagation()"
+      >
+        {{ option.label }}
+      </div>
+    </div>
+  </div>
+</div>

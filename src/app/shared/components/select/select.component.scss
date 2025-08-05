@@ -1,0 +1,138 @@
+// Variables
+$primary: #3b82f6;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-500: #6b7280;
+$gray-700: #374151;
+$danger: #ef4444;
+$white: #ffffff;
+$shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+.select-container {
+  position: relative;
+  width: 100%;
+  max-width: 300px; // width sınırlaması eklendi
+
+  .select-input {
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    overflow: hidden; // taşma engellendi
+    text-overflow: ellipsis; // taşan metin yerine ... konuldu
+    white-space: nowrap; // tek satırda gösterim
+
+    &:hover {
+      border-color: #007bff;
+    }
+  }
+
+  .selected-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    .selected-item {
+      background: #e9ecef;
+      padding: 2px 8px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+
+      .remove-btn {
+        border: none;
+        background: none;
+        padding: 0;
+        margin-left: 5px;
+        cursor: pointer;
+        color: #666;
+
+        &:hover {
+          color: #dc3545;
+        }
+      }
+    }
+  }
+
+  .placeholder {
+    color: #6c757d;
+  }
+
+  .dropdown-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 4px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+
+    .search-container {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+
+      .search-input {
+        width: calc(100% - 16px); // padding'i hesaba katarak genişlik ayarı
+        max-width: 100%;
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        outline: none;
+
+        &:focus {
+          border-color: #007bff;
+        }
+      }
+    }
+
+    .options-list {
+      max-height: 200px;
+      overflow-y: auto;
+
+      .option-item {
+        padding: 8px 12px;
+        cursor: pointer;
+
+        &:hover {
+          background: #f8f9fa;
+        }
+      }
+    }
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  // Error state
+  &.has-error {
+    .select-trigger {
+      border-color: $danger;
+    }
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown {
+  animation: fadeIn 0.2s ease;
+}

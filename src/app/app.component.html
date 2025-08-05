@@ -1,0 +1,10 @@
+<div class="container">
+  <h3>Product Selection</h3>
+  <app-select 
+    [options]="products" 
+    [config]="selectConfig"
+    (selectionChange)="onSelectionChange($event)"
+    (opened)="onDropdownOpened()"
+    (closed)="onDropdownClosed()"
+  ></app-select>
+</div>
