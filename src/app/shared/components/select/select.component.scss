@@ -1,94 +1,183 @@
 // Variables
 $primary: #3b82f6;
+$primary-light: #dbeafe;
+$gray-50: #f9fafb;
 $gray-100: #f3f4f6;
 $gray-200: #e5e7eb;
 $gray-300: #d1d5db;
+$gray-400: #9ca3af;
 $gray-500: #6b7280;
+$gray-600: #4b5563;
 $gray-700: #374151;
+$gray-800: #1f2937;
 $danger: #ef4444;
+$success: #10b981;
 $white: #ffffff;
 $shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$border-radius: 6px;
+$transition: all 0.2s ease;
 
 .select-container {
   position: relative;
   width: 100%;
-  max-width: 300px; // width sınırlaması eklendi
+  max-width: 300px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  // Focus outline için
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
 
   .select-input {
+    position: relative;
     min-height: 42px;
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 8px 40px 8px 12px; // Sağda arrow için yer
+    border: 1px solid $gray-300;
+    border-radius: $border-radius;
     cursor: pointer;
     display: flex;
     align-items: center;
-    overflow: hidden; // taşma engellendi
-    text-overflow: ellipsis; // taşan metin yerine ... konuldu
-    white-space: nowrap; // tek satırda gösterim
+    background: $white;
+    transition: $transition;
 
-    &:hover {
-      border-color: #007bff;
+    &:hover:not(.disabled) {
+      border-color: $primary;
     }
-  }
 
-  .selected-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-
-    .selected-item {
-      background: #e9ecef;
-      padding: 2px 8px;
-      border-radius: 3px;
+    .selected-items {
+      flex: 1;
       display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       align-items: center;
-      gap: 5px;
+      min-height: 20px;
 
-      .remove-btn {
-        border: none;
-        background: none;
-        padding: 0;
-        margin-left: 5px;
-        cursor: pointer;
-        color: #666;
+      .selected-value {
+        color: $gray-800;
+        font-weight: 500;
+      }
+
+      .selected-item {
+        background: $primary-light;
+        color: $primary;
+        padding: 4px 8px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        transition: $transition;
+        border: 1px solid rgba($primary, 0.2);
 
         &:hover {
-          color: #dc3545;
+          background: rgba($primary, 0.15);
+          transform: translateY(-1px);
         }
+
+        .item-label {
+          max-width: 120px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .remove-btn {
+          width: 18px;
+          height: 18px;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: none;
+          background: transparent;
+          color: $primary;
+          cursor: pointer;
+          border-radius: 50%;
+          font-size: 14px;
+          font-weight: bold;
+          transition: $transition;
+
+          &:hover {
+            background: rgba($primary, 0.2);
+            transform: scale(1.1);
+          }
+
+          &:focus {
+            outline: 1px solid $primary;
+            outline-offset: 1px;
+          }
+        }
+      }
+    }
+
+    .placeholder {
+      color: $gray-400;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .dropdown-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $gray-400;
+      transition: $transition;
+      pointer-events: none;
+
+      &.rotated {
+        transform: translateY(-50%) rotate(180deg);
+        color: $primary;
+      }
+
+      svg {
+        display: block;
       }
     }
   }
 
-  .placeholder {
-    color: #6c757d;
+  // Open state
+  &.open .select-input {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.1);
   }
 
   .dropdown-container {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 4px);
     left: 0;
     right: 0;
-    margin-top: 4px;
-    background: white;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background: $white;
+    border: 1px solid $gray-200;
+    border-radius: $border-radius;
+    box-shadow: $shadow-lg;
     z-index: 1000;
+    overflow: hidden;
+    animation: fadeIn 0.15s ease;
 
     .search-container {
-      padding: 8px;
-      border-bottom: 1px solid #eee;
+      padding: 12px;
+      border-bottom: 1px solid $gray-200;
+      background: $gray-50;
 
       .search-input {
-        width: calc(100% - 16px); // padding'i hesaba katarak genişlik ayarı
-        max-width: 100%;
-        padding: 6px 12px;
-        border: 1px solid #ccc;
-        border-radius: 4px;
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid $gray-300;
+        border-radius: $border-radius;
         outline: none;
+        font-size: 14px;
+        transition: $transition;
 
         &:focus {
-          border-color: #007bff;
+          border-color: $primary;
+          box-shadow: 0 0 0 3px rgba($primary, 0.1);
+        }
+
+        &::placeholder {
+          color: $gray-400;
         }
       }
     }
@@ -96,27 +185,108 @@ $shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     .options-list {
       max-height: 200px;
       overflow-y: auto;
+      padding: 4px 0;
 
-      .option-item {
-        padding: 8px 12px;
-        cursor: pointer;
+      // Custom scrollbar
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: $gray-100;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $gray-300;
+        border-radius: 3px;
 
         &:hover {
-          background: #f8f9fa;
+          background: $gray-400;
         }
+      }
+
+      .option-item {
+        padding: 10px 16px;
+        cursor: pointer;
+        transition: $transition;
+        font-size: 14px;
+        color: $gray-700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        &:hover {
+          background: $gray-50;
+          color: $primary;
+        }
+
+        &.selected {
+          background: $primary-light;
+          color: $primary;
+          font-weight: 500;
+        }
+
+        &:focus {
+          outline: none;
+          background: $primary-light;
+          color: $primary;
+        }
+
+        .option-label {
+          flex: 1;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .checkmark {
+          color: $success;
+          font-weight: bold;
+          margin-left: 8px;
+        }
+      }
+
+      .no-results {
+        padding: 16px;
+        text-align: center;
+        color: $gray-500;
+        font-style: italic;
+        font-size: 14px;
       }
     }
   }
 
+  // Disabled state
   &.disabled {
     opacity: 0.6;
     pointer-events: none;
+
+    .select-input {
+      background: $gray-100;
+      cursor: not-allowed;
+    }
   }
 
   // Error state
   &.has-error {
-    .select-trigger {
+    .select-input {
       border-color: $danger;
+
+      &:hover {
+        border-color: $danger;
+      }
+    }
+
+    &.open .select-input {
+      border-color: $danger;
+      box-shadow: 0 0 0 3px rgba($danger, 0.1);
+    }
+  }
+
+  // Loading state
+  &.loading {
+    .dropdown-arrow {
+      animation: spin 1s linear infinite;
     }
   }
 }
@@ -133,6 +303,99 @@ $shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   }
 }
 
-.dropdown {
-  animation: fadeIn 0.2s ease;
+@keyframes spin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 640px) {
+  .select-container {
+    max-width: 100%;
+
+    .select-input {
+      padding: 10px 36px 10px 12px;
+
+      .selected-items .selected-item {
+        font-size: 13px;
+        padding: 3px 8px;
+
+        .item-label {
+          max-width: 80px;
+        }
+      }
+    }
+
+    .dropdown-container {
+      .search-container {
+        padding: 8px;
+      }
+
+      .options-list {
+        max-height: 160px;
+
+        .option-item {
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .select-container {
+    .select-input {
+      background: $gray-800;
+      border-color: $gray-600;
+      color: $white;
+
+      .placeholder {
+        color: $gray-400;
+      }
+    }
+
+    .dropdown-container {
+      background: $gray-800;
+      border-color: $gray-600;
+
+      .search-container {
+        background: $gray-700;
+        border-color: $gray-600;
+
+        .search-input {
+          background: $gray-800;
+          border-color: $gray-600;
+          color: $white;
+
+          &::placeholder {
+            color: $gray-400;
+          }
+        }
+      }
+
+      .options-list {
+        .option-item {
+          color: $gray-200;
+
+          &:hover {
+            background: $gray-700;
+          }
+
+          &.selected {
+            background: rgba($primary, 0.2);
+          }
+        }
+
+        .no-results {
+          color: $gray-400;
+        }
+      }
+    }
+  }
 }

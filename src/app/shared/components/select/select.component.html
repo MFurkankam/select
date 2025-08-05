@@ -1,14 +1,33 @@
-<div class="select-container" [class.disabled]="config.disabled">
+<div 
+  class="select-container" 
+  [class.disabled]="config.disabled"
+  [class.open]="isOpen"
+  tabindex="0"
+  role="combobox"
+  [attr.aria-expanded]="isOpen"
+  [attr.aria-haspopup]="true"
+  [attr.aria-label]="config.placeholder"
+>
   <div class="select-input" (click)="toggleDropdown()">
-    <div class="selected-items">
-      <ng-container *ngIf="selectedItems.length; else placeholderTpl">
-        <div *ngFor="let item of selectedItems" class="selected-item">
-          {{ item.label }}
+    <div class="selected-items" *ngIf="selectedItems.length > 0; else placeholderTpl">
+      <!-- Single select görünümü -->
+      <ng-container *ngIf="!config.multiple">
+        <span class="selected-value">{{ selectedItems[0].label }}</span>
+      </ng-container>
+      
+      <!-- Multi select görünümü -->
+      <ng-container *ngIf="config.multiple">
+        <div *ngFor="let item of selectedItems; trackBy: trackByFn" class="selected-item">
+          <span class="item-label">{{ item.label }}</span>
           <button 
             *ngIf="!config.disabled" 
             class="remove-btn" 
             (click)="removeOption(item); $event.stopPropagation()"
-          >×</button>
+            type="button"
+            [attr.aria-label]="'Remove ' + item.label"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
         </div>
       </ng-container>
     </div>
@@ -16,27 +35,50 @@
     <ng-template #placeholderTpl>
       <div class="placeholder">{{ config.placeholder }}</div>
     </ng-template>
+    
+    <!-- Dropdown arrow -->
+    <div class="dropdown-arrow" [class.rotated]="isOpen">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+        <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
   </div>
 
-  <div class="dropdown-container" *ngIf="isOpen">
+  <!-- Dropdown container -->
+  <div class="dropdown-container" *ngIf="isOpen" role="listbox" [attr.aria-label]="config.placeholder">
+    <!-- Search input -->
     <div class="search-container" *ngIf="config.searchable">
       <input 
         type="text"
         [(ngModel)]="searchText"
         (input)="filterOptions()"
-        placeholder="Search..."
         (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()"
+        placeholder="Search..."
         class="search-input"
+        #searchInput
+        aria-label="Search options"
       >
     </div>
 
+    <!-- Options list -->
     <div class="options-list">
       <div 
-        *ngFor="let option of filteredOptions"
+        *ngFor="let option of filteredOptions; trackBy: trackByFn"
         class="option-item"
+        [class.selected]="isSelected(option)"
         (click)="selectOption(option); $event.stopPropagation()"
+        role="option"
+        [attr.aria-selected]="isSelected(option)"
+        tabindex="0"
       >
-        {{ option.label }}
+        <span class="option-label">{{ option.label }}</span>
+        <span class="checkmark" *ngIf="isSelected(option)" aria-hidden="true">✓</span>
+      </div>
+      
+      <!-- No results message -->
+      <div class="no-results" *ngIf="filteredOptions.length === 0">
+        <span>{{ searchText ? 'Sonuç bulunamadı' : 'Seçenek bulunmuyor' }}</span>
       </div>
     </div>
   </div>

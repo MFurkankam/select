@@ -1,10 +1,81 @@
 <div class="container">
-  <h3>Product Selection</h3>
-  <app-select 
-    [options]="products" 
-    [config]="selectConfig"
-    (selectionChange)="onSelectionChange($event)"
-    (opened)="onDropdownOpened()"
-    (closed)="onDropdownClosed()"
-  ></app-select>
+  <h3>🛒 Product Selection Demo</h3>
+  
+  <!-- Status Message -->
+  <div class="status-message info" *ngIf="lastActionMessage">
+    {{ lastActionMessage }}
+  </div>
+
+  <!-- Select Component -->
+  <div class="select-wrapper">
+    <app-select 
+      [options]="products" 
+      [config]="selectConfig"
+      (selectionChange)="onSelectionChange($event)"
+      (opened)="onDropdownOpened()"
+      (closed)="onDropdownClosed()"
+    ></app-select>
+  </div>
+
+  <!-- Selected Values Display -->
+  <div class="selected-values" *ngIf="selectedData.length > 0; else emptyState">
+    <div class="selected-data">
+      <h4>📊 Seçilen Ürün Bilgileri (returnKeys ile filtrelenmiş)</h4>
+      <h5>Özet İstatistikler:</h5>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Toplam Ürün:</span>
+          <span class="stat-value">{{ selectedData.length }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Toplam Değer:</span>
+          <span class="stat-value">${{ getTotalValue().toLocaleString() }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Toplam Stok:</span>
+          <span class="stat-value">{{ getTotalStock().toLocaleString() }}</span>
+        </div>
+        <div class="stat-item" *ngIf="getSelectedBrands().length > 0">
+          <span class="stat-label">Markalar:</span>
+          <span class="stat-value">{{ getSelectedBrands().join(', ') }}</span>
+        </div>
+      </div>
+      
+      <h5>Detaylı Veri (JSON):</h5>
+      <pre>{{ getFormattedSelectedData() }}</pre>
+    </div>
+
+    <div class="selected-data">
+      <h4>📋 Orijinal Ürün Bilgileri (tüm alanlar)</h4>
+      <pre>{{ getFormattedOriginalData() }}</pre>
+    </div>
+
+    <!-- Clear All Button -->
+    <div class="actions">
+      <button 
+        type="button" 
+        class="clear-btn"
+        (click)="clearAllSelections()"
+        [disabled]="selectedData.length === 0"
+      >
+        🗑️ Tümünü Temizle
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <ng-template #emptyState>
+    <div class="selected-values">
+      <div class="empty-state">
+        <h4>👆 Yukarıdan ürün seçin</h4>
+        <p>Seçtiğiniz ürünlerin bilgileri burada görünecek</p>
+        <div class="features-list">
+          <div class="feature">✅ Çoklu seçim</div>
+          <div class="feature">🔍 Arama özelliği</div>
+          <div class="feature">🎯 Özelleştirilebilir veri döndürme</div>
+          <div class="feature">⌨️ Klavye navigasyonu</div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
 </div>
